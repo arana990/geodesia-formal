@@ -1,4 +1,4 @@
-"""Gates on the published numbers that support the consequence drawn in `draft3.md`.
+"""Gates on the published numbers that support the consequence drawn in `papers/paper3-independencia/draft3.md`.
 
 ⚠️ The rule of this house is §0.3c #2: *against what, exactly?* Here it is against the
 PDFs of `@tocho2024argentina` and `@sanchez2021ihrs`, not against the module, which would

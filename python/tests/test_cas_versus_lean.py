@@ -7,7 +7,7 @@ fast loop from `~100 s` to `4m44`, with two blowing up on timeout. Here the modu
 imported, with no subprocess and no file written, and the cost drops to a few
 simplifications.
 
-⚠️ **Why THIS one and not the others:** the manuscript (`draft3.md`) claims things only
+⚠️ **Why THIS one and not the others:** the manuscript (`papers/paper3-independencia/draft3.md`) claims things only
 this experiment supports: *"decides three of the five"*, *"the invariance too"*, *"accepts
 the implicit form that was refused"*. If `sympy` changes behaviour in a future version the
 manuscript starts claiming what is no longer true, and it is in the daily loop that this

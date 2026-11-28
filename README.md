@@ -45,6 +45,7 @@ in the text can be recomputed without the private repository they were written i
 | `symbolic_independence.py` | the **independence grade** of each published pair of routes (Table «independência»), by symbolic algebra over the equations transcribed from each source — each case names the numbered equations and page it was read from |
 | `cost_of_agreement.py` | the numbers of the **cost figure**: the three comparisons of Gómez et al. (2024), Table 3, in m²s⁻² and in cm |
 | `fig_cost_of_agreement.py` | the figure itself (`matplotlib`) |
+| `_jog.py` | the figure lettering of the *Journal of Geodesy* (Helvetica or Arial, ≥ 8 pt at the printed width) |
 | `cas_versus_lean.py` | the comparison with a computer-algebra system: what `sympy` decides in one line, and what it accepts without complaint |
 
 Their tests are in `python/tests/`. Run them with `pip install -r python/requirements.txt`
@@ -124,3 +125,11 @@ theorem here can be reused — including upstream — without a licence conflict
 Every theorem docstring opens with a one-line **`EN:`** summary of what it establishes;
 the rest is in Portuguese and carries the **science**, not just the mathematics: why the
 theorem matters, what it refutes, and where the translation into physics remains prose.
+
+## Changes
+
+- **v1.3.1** — the figure script `python/fig_cost_of_agreement.py` now sets its lettering in
+  Helvetica (Arial as fallback) through the new `python/_jog.py`, as the *Journal of Geodesy*
+  requires; the numbers are unchanged. Comment-only: five files refer to paths renamed in
+  the authors' repository (`loading/`, `papers/paper3-independencia/draft3.md`); no theorem,
+  number or code path changed.

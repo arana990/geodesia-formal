@@ -1,6 +1,6 @@
 """Grades, by symbolic algebra, how much independence there is between two routes.
 
-The question this experiment answers is that of the introduction of `draft3.md`: when
+The question this experiment answers is that of the introduction of `papers/paper3-independencia/draft3.md`: when
 two published procedures agree, is that agreement evidence of anything, or a consequence
 of their being the same expression rearranged?
 

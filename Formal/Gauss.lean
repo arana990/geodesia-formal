@@ -8,7 +8,7 @@ import Mathlib
 /-!
 # `k′₀ = 0` é teorema, e o teorema é Gauss
 
-Formalização da afirmação de `tide/prem_carga.py::numeros_de_love_de_carga_grau_zero`:
+Formalização da afirmação de `loading/prem_carga.py::numeros_de_love_de_carga_grau_zero`:
 o número de Love de carga do grau `0` para o potencial é **exatamente zero**, para
 qualquer solução elástica — e não por convenção.
 

@@ -1,7 +1,7 @@
 """The two comparisons of Table 3 of Gómez et al., put on the same scale.
 
 ⚠️ **The figure exists because the paper's central argument was prose only.** The
-`draft3.md` said that one comparison gives `0.00 m²s⁻²` and the other `6.97`, and that the
+`papers/paper3-independencia/draft3.md` said that one comparison gives `0.00 m²s⁻²` and the other `6.97`, and that the
 IHRS target is `0.10`: three loose numbers the reader has to hold at once to see the
 asymmetry. Put on a single axis, the asymmetry is seen at a glance.
 
@@ -33,6 +33,7 @@ import matplotlib.pyplot as plt
 
 from matplotlib.ticker import FuncFormatter
 
+import _jog  # in mapgravy: mapgravy.experiments._jog
 import cost_of_agreement as _c  # in mapgravy: mapgravy.experiments.cost_of_agreement
 
 
@@ -91,7 +92,8 @@ def figure(out_path: str = _DEFAULT_PNG, lang: str = "pt") -> str:
     m1, m2 = t["Method 1"], t["Method 2"]
     ss = t["Sánchez and Sideris (2017)"]
 
-    fig, ax = plt.subplots(figsize=(6.9, 3.3))
+    _jog.estilo()
+    fig, ax = plt.subplots(figsize=(_jog.LARGURA_IN, 3.5))
 
     #: The rows of the plot. Method 1 and 2 share the SAME abscissa to two published
     #: decimals; drawing them at distinct `y` is what makes them visible.
@@ -102,19 +104,19 @@ def figure(out_path: str = _DEFAULT_PNG, lang: str = "pt") -> str:
         ax.errorbar(e.value, y, xerr=e.sigma, fmt="o", ms=6, color="black",
                     ecolor="0.45", elinewidth=1.2, capsize=3.5, zorder=3)
         dy, va = (0.22, "bottom") if side == "above" else (-0.22, "top")
-        ax.text(e.value, y + dy, label, ha="center", va=va, fontsize=7.5)
+        ax.text(e.value, y + dy, label, ha="center", va=va, fontsize=8)
 
     # The comparison that CANNOT disagree: the two methods fall on the SAME abscissa.
     ax.annotate("", xy=(m1.value, -0.4), xytext=(m2.value, 0.4),
                 arrowprops=dict(arrowstyle="-", lw=1.6, color="black"))
     ax.text(m2.value + m2.sigma + 0.25, 0.0,
             T["identidade"].format(v=v(_c.LINKED_BY_IDENTITY)),
-            ha="left", va="center", fontsize=7.5, style="italic")
+            ha="left", va="center", fontsize=8, style="italic")
 
     # The two that CAN disagree: one agrees, the other does not.
-    ax.text(tv.value + tv.sigma + 0.25, 1.2,
+    ax.text(tv.value + tv.sigma + 1.0, 1.2,
             T["anterior"].format(v=v(_c.AGAINST_EARLIER_DETERMINATION)),
-            ha="left", va="center", fontsize=7.5, style="italic", color="0.25")
+            ha="left", va="center", fontsize=8, style="italic", color="0.25")
     ax.annotate("", xy=(m1.value, -1.75), xytext=(ss.value, -1.75),
                 arrowprops=dict(arrowstyle="<->", lw=1.1, color="0.35"))
     ax.text((m1.value + ss.value) / 2, -1.92,
@@ -127,9 +129,9 @@ def figure(out_path: str = _DEFAULT_PNG, lang: str = "pt") -> str:
                 arrowprops=dict(arrowstyle="|-|", lw=1.2, color="black", mutation_scale=3))
     ax.text(m1.value + 0.34, 3.35,
             T["meta"].format(v=v(_c.IHRS_TARGET), cm=f"{_c.to_height(_c.IHRS_TARGET):.0f}"),
-            ha="left", va="center", fontsize=7.5)
+            ha="left", va="center", fontsize=8)
 
-    ax.set_xlabel(T["eixo"], fontsize=8.5)
+    ax.set_xlabel(T["eixo"], fontsize=9)
     ax.set_yticks([])
     ax.set_ylim(-2.4, 3.85)
     ax.set_xlim(-2.6, 8.4)
@@ -138,7 +140,9 @@ def figure(out_path: str = _DEFAULT_PNG, lang: str = "pt") -> str:
     ax.spines[["left", "right", "top"]].set_visible(False)
     ax.grid(True, axis="x", lw=0.4, color="0.90", zorder=0)
     fig.tight_layout()
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    _jog.confere(fig)
+    # sem bbox_inches="tight": a largura gravada tem de ser a impressa (ver `_jog`)
+    fig.savefig(out_path, dpi=600)
     plt.close(fig)
     return out_path
 
